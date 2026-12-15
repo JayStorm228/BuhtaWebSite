@@ -19,6 +19,11 @@
 - [[docs/04-decisions/ADR-0003-event-registration|ADR-0003 — регистрация]]
 - [[docs/04-decisions/ADR-0004-local-account-authentication|ADR-0004 — локальная аутентификация]]
 
+## Передача контекста между сессиями
+
+- [[docs/SESSION-HANDOFF|Handoff — состояние проекта и точка продолжения]]
+- [[docs/NEXT-SESSION-PROMPT|Промпт для следующей сессии]]
+
 ## Структура документации
 
 - docs/00-overview.md — назначение, цели и общее описание.
