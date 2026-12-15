@@ -14,7 +14,7 @@ BuhtaWebSite — функциональный прототип сайта про
 
 - Репозиторий: https://github.com/JayStorm228/BuhtaWebSite
 - Ветка: master
-- HEAD на момент передачи: c3457ad120e1f742db6f00acb57ce76cbfdc2680
+- HEAD перед добавлением handoff-документов: c3457ad120e1f742db6f00acb57ce76cbfdc2680
 - Дата: 15.12.2026
 - Возраст посетителей: 12–21 год
 - Отдельного сайта пространства нет; сайт организации: https://www.deti39.com/
