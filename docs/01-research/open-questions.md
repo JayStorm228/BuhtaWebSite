@@ -140,7 +140,7 @@ tags:
 
 ### До проектирования модели данных
 - CAL-01, CAL-02, CAL-03.
-- EVT-02, EVT-03, EVT-04, EVT-05, EVT-10.
+- EVT-02, EVT-04, EVT-05, EVT-10.
 - REG-01, REG-03, REG-04, REG-06, REG-07.
 - SEC-01, SEC-02.
 
