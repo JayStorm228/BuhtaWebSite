@@ -14,7 +14,10 @@
 - [[docs/02-requirements/use-cases|Пользовательские сценарии]]
 - [[docs/03-design/domain-model|Концептуальная модель предметной области]]
 - [[docs/03-design/system-architecture|Архитектурные ориентиры]]
-- [[docs/04-decisions/ADR-0001-iteration-scope|Архитектурные решения]]
+- [[docs/04-decisions/ADR-0001-iteration-scope|ADR-0001 — объём первой итерации]]
+- [[docs/04-decisions/ADR-0002-schedule-model|ADR-0002 — модель расписания]]
+- [[docs/04-decisions/ADR-0003-event-registration|ADR-0003 — регистрация]]
+- [[docs/04-decisions/ADR-0004-local-account-authentication|ADR-0004 — локальная аутентификация]]
 
 ## Структура документации
 
