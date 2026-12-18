@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Расписание — Твоя Бухта</title>
+</head>
+<body>
+    <main>
+        <p><a href="/">Твоя Бухта</a></p>
+        <h1>Расписание</h1>
+        <p>Все мероприятия бесплатны.</p>
+        {% if months %}
+            <ul>
+                {% for month in months %}
+                    <li>
+                        <a href="{% url 'schedule:month_detail' month.year month.month %}">
+                            {{ month }}
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Опубликованного расписания пока нет.</p>
+        {% endif %}
+    </main>
+</body>
+</html>

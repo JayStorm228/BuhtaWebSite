@@ -1,7 +1,9 @@
 [project]
 name = "buhtawebsite"
 version = "0.1.0"
-description = "Add your description here"
+description = "Functional prototype of the Buhta community space website"
 readme = "README.md"
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "Django==6.1.4",
+]
