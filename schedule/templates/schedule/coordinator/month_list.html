@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Управление расписанием — Твоя Бухта</title>
+</head>
+<body>
+    <main>
+        <p><a href="{% url 'schedule:index' %}">Публичное расписание</a></p>
+        <h1>Управление расписанием</h1>
+
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+
+        <section>
+            <h2>Создать месячный черновик</h2>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Создать</button>
+            </form>
+        </section>
+
+        <section>
+            <h2>Месяцы</h2>
+            {% if months %}
+                <ul>
+                    {% for month in months %}
+                        <li>
+                            <a href="{% url 'coordinator:month_detail' month.pk %}">{{ month }}</a>
+                            — {% if month.status == "published" %}Опубликовано{% else %}Черновик{% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>Расписаний пока нет.</p>
+            {% endif %}
+        </section>
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Выйти</button>
+        </form>
+    </main>
+</body>
+</html>

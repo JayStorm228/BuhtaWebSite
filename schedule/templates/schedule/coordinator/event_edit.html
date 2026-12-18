@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Редактирование мероприятия — Твоя Бухта</title>
+</head>
+<body>
+    <main>
+        <p><a href="{% url 'coordinator:month_detail' event.schedule_day.schedule_month.pk %}">К расписанию</a></p>
+        <h1>Редактирование мероприятия</h1>
+        {% for message in messages %}<p>{{ message }}</p>{% endfor %}
+        <form method="post">
+            {% csrf_token %}
+            {{ event_form.as_p }}
+            <h2>Сведения выезда</h2>
+            {{ outing_form.as_p }}
+            <button type="submit">Сохранить</button>
+        </form>
+    </main>
+</body>
+</html>

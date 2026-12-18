@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ event.title }} — Твоя Бухта</title>
+</head>
+<body>
+    <main>
+        <p><a href="{% url 'schedule:month_detail' event.schedule_day.schedule_month.year event.schedule_day.schedule_month.month %}">К расписанию</a></p>
+        <h1>
+            {% if event.status == "cancelled" %}<s>{{ event.title }}</s>{% else %}{{ event.title }}{% endif %}
+        </h1>
+        <p>{{ event.schedule_day.date|date:"j E Y" }} · {{ event.starts_at|time:"H:i" }}</p>
+        {% if event.status == "cancelled" %}
+            <p>Отменено</p>
+            {% if event.cancellation_reason %}<p>{{ event.cancellation_reason }}</p>{% endif %}
+        {% elif event.status == "completed" %}
+            <p>Проведено · фактическое количество участников: {{ event.actual_participants_count }}</p>
+        {% endif %}
+        {% if event.series %}
+            <p>Цикл: {{ event.series.title }}{% if event.series_note %} — {{ event.series_note }}{% endif %}</p>
+        {% endif %}
+        {% if event.capacity %}
+            <p>Вместимость: {{ event.capacity }}</p>
+        {% else %}
+            <p>Вместимость: не ограничена</p>
+        {% endif %}
+        {% if event.organizer %}<p>Организатор: {{ event.organizer }}</p>{% endif %}
+
+        {% if outing_details %}
+            <h2>Выезд</h2>
+            <p>Время встречи: {{ outing_details.meetup_time|time:"H:i" }}</p>
+            <p>Место встречи: {{ outing_details.meetup_place }}</p>
+            <p>Место проведения: {{ outing_details.venue }}</p>
+            <p>Маршрут:</p>
+            <p>{{ outing_details.route|linebreaksbr }}</p>
+        {% endif %}
+    </main>
+</body>
+</html>

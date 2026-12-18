@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ schedule_month }} — управление расписанием</title>
+</head>
+<body>
+    <main>
+        <p><a href="{% url 'coordinator:month_list' %}">К списку месяцев</a></p>
+        <h1>{{ schedule_month }} — управление расписанием</h1>
+        <p>Состояние: {% if schedule_month.status == "published" %}Опубликовано{% else %}Черновик{% endif %}</p>
+        <p><a href="{% url 'coordinator:month_history' schedule_month.pk %}">История изменений</a></p>
+
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+
+        <section>
+            <h2>Циклы мероприятий</h2>
+            <ul>
+                {% for series in series_list %}
+                    <li>{{ series.title }}</li>
+                {% empty %}
+                    <li>Циклов пока нет.</li>
+                {% endfor %}
+            </ul>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="add_series">
+                {{ series_form.as_p }}
+                <button type="submit">Создать цикл</button>
+            </form>
+        </section>
+
+        <section>
+            <h2>Дни месяца</h2>
+            {% for day in schedule_month.days.all %}
+                <article>
+                    <h3>{{ day.date|date:"j E, l" }}</h3>
+                    {% if day.is_day_off %}
+                        <p>Выходной</p>
+                    {% endif %}
+
+                    {% for period in day.open_visit_periods.all %}
+                        <p>СП: {{ period.starts_at|time:"H:i" }}–{{ period.ends_at|time:"H:i" }}</p>
+                        <form method="post" action="{% url 'coordinator:period_delete' period.pk %}">
+                            {% csrf_token %}
+                            <button type="submit">Удалить интервал</button>
+                            <label><input type="checkbox" name="make_day_off" value="1"> Отметить день выходным, если это последняя активность</label>
+                        </form>
+                    {% endfor %}
+
+                    {% for event in day.events.all %}
+                        <p>
+                            {{ event.starts_at|time:"H:i" }} — {{ event.title }}
+                            {% if event.event_type == "outing" %}(выезд){% endif %}
+                            {% if event.series %} · {{ event.series.title }}{% endif %}
+                            · {{ event.get_status_display }}
+                        </p>
+                        <p><a href="{% url 'coordinator:event_edit' event.pk %}">Редактировать мероприятие</a></p>
+                        <form method="post" action="{% url 'coordinator:event_delete' event.pk %}">
+                            {% csrf_token %}
+                            <button type="submit">Удалить мероприятие</button>
+                            <label><input type="checkbox" name="make_day_off" value="1"> Отметить день выходным, если это последняя активность</label>
+                        </form>
+                        <details>
+                            <summary>Изменить состояние</summary>
+                            <form method="post">
+                                {% csrf_token %}
+                                <input type="hidden" name="action" value="update_event_status">
+                                <input type="hidden" name="event_id" value="{{ event.pk }}">
+                                {{ event_status_form.as_p }}
+                                <button type="submit">Сохранить состояние</button>
+                            </form>
+                        </details>
+                    {% endfor %}
+
+                    <form method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="day_off">
+                        <input type="hidden" name="day_id" value="{{ day.pk }}">
+                        <button type="submit">Отметить выходным</button>
+                    </form>
+
+                    <details>
+                        <summary>Добавить интервал СП</summary>
+                        <form method="post">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="add_period">
+                            <input type="hidden" name="day_id" value="{{ day.pk }}">
+                            {{ period_form.as_p }}
+                            <button type="submit">Добавить СП</button>
+                        </form>
+                    </details>
+
+                    <details>
+                        <summary>Добавить мероприятие</summary>
+                        <form method="post">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="add_event">
+                            <input type="hidden" name="day_id" value="{{ day.pk }}">
+                            {{ event_form.as_p }}
+                            <h4>Дополнительные сведения выезда</h4>
+                            {{ outing_form.as_p }}
+                            <p>Поля выезда обязательны, если выбран тип «Выездное».</p>
+                            <button type="submit">Добавить мероприятие</button>
+                        </form>
+                    </details>
+                </article>
+            {% endfor %}
+        </section>
+
+        {% if schedule_month.status == "draft" %}
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="publish">
+                <button type="submit">Проверить и опубликовать месяц</button>
+            </form>
+        {% endif %}
+    </main>
+</body>
+</html>

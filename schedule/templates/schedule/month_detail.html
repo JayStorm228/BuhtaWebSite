@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Расписание {{ schedule_month }} — Твоя Бухта</title>
+</head>
+<body>
+    <main>
+        <p><a href="{% url 'schedule:index' %}">К расписанию</a></p>
+        <h1>Расписание на {{ schedule_month }}</h1>
+        <p>Все мероприятия бесплатны.</p>
+
+        {% for day in schedule_month.days.all %}
+            <section>
+                <h2>{{ day.date|date:"j E, l" }}</h2>
+                {% if day.is_day_off %}
+                    <p>Выходной</p>
+                {% else %}
+                    {% for period in day.open_visit_periods.all %}
+                        <p>Свободное посещение: {{ period.starts_at|time:"H:i" }}–{{ period.ends_at|time:"H:i" }}</p>
+                    {% endfor %}
+                    {% for event in day.events.all %}
+                        <article>
+                            {% if event.status == "cancelled" %}
+                                <h3><s>{{ event.title }}</s></h3>
+                                <p>Отменено</p>
+                                {% if event.cancellation_reason %}
+                                    <p>{{ event.cancellation_reason }}</p>
+                                {% endif %}
+                            {% else %}
+                                <h3><a href="{% url 'schedule:event_detail' event.pk %}">{{ event.title }}</a></h3>
+                            {% endif %}
+                            <p>{{ event.starts_at|time:"H:i" }}</p>
+                            {% if event.series %}
+                                <p>Цикл: {{ event.series.title }}{% if event.series_note %} — {{ event.series_note }}{% endif %}</p>
+                            {% endif %}
+                            {% if event.status == "completed" %}
+                                <p>Проведено · участников: {{ event.actual_participants_count }}</p>
+                            {% endif %}
+                        </article>
+                    {% endfor %}
+                {% endif %}
+            </section>
+        {% empty %}
+            <p>В этом месяце пока нет дней расписания.</p>
+        {% endfor %}
+    </main>
+</body>
+</html>
