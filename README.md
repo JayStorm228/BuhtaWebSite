@@ -25,7 +25,9 @@
 ## Передача контекста между сессиями
 
 - [[docs/SESSION-HANDOFF|Handoff — состояние проекта и точка продолжения]]
-- [[docs/NEXT-SESSION-PROMPT|Промпт для следующей сессии]]
+- [[docs/05-development/DEVELOPMENT-HANDOFF|Передача проекта на разработку первой итерации]]
+- [[docs/05-development/AGENT-PROMPT|Готовый промпт для coding agent]]
+- [[docs/NEXT-SESSION-PROMPT|Прежний промпт проектирования (устарел)]]
 
 ## Структура документации
 
